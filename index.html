@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Harsha Manugunta — Software Engineer and aspiring DevOps Engineer.">
+  <title>Harsha Manugunta | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --panel: #111a2b;
+      --panel2: #0d1524;
+      --text: #edf3ff;
+      --muted: #a7b4ca;
+      --accent: #67e8f9;
+      --accent2: #a78bfa;
+      --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 5%, rgba(103,232,249,.12), transparent 28%), var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(8,13,25,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; list-style: none; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; border-radius: 8px; }
+    .hero { min-height: 82vh; display: grid; align-items: center; padding: 80px 0 65px; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); align-items: center; gap: 55px; }
+    .hero-content { max-width: 780px; animation: rise .9s ease both; }
+    .profile-wrap { display: flex; justify-content: center; animation: rise 1.1s ease both; }
+    .profile-frame {
+      width: min(310px, 100%); aspect-ratio: 1; padding: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 55px rgba(103,232,249,.16);
+      animation: profileFloat 5s ease-in-out infinite;
+    }
+    .profile-frame img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      object-position: center; border-radius: 50%; border: 5px solid var(--bg);
+      background: var(--panel);
+    }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.06; letter-spacing: -3px; margin: 18px 0; }
+    h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; color: transparent; }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 10px; font-weight: 700; transition: transform .25s, box-shadow .25s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(103,232,249,.16); }
+    .primary { background: linear-gradient(100deg, var(--accent), #a5f3fc); color: #07111c; }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    section { padding: 82px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin-top: 7px; }
+    .about-grid, .project-grid, .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .panel, .project, .review, .skill-card {
+      background: linear-gradient(145deg, rgba(17,26,43,.96), rgba(13,21,36,.96));
+      border: 1px solid var(--line); border-radius: 18px; padding: 25px;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .panel:hover, .project:hover, .review:hover, .skill-card:hover {
+      transform: translateY(-6px); border-color: rgba(103,232,249,.5);
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    }
+    .panel p, .project p, .review p { color: var(--muted); }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill-card { text-align: center; padding: 18px 12px; font-weight: 650; color: #dbeafe; }
+    .skill-card span { display: block; color: var(--accent); font-size: .75rem; margin-top: 4px; font-weight: 500; }
+    .project { display: flex; flex-direction: column; min-height: 250px; }
+    .project h3 { font-size: 1.2rem; margin: 12px 0 8px; }
+    .project .tag { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .project .tech { margin-top: 18px; color: #c4b5fd; font-size: .86rem; }
+    .project a { margin-top: auto; padding-top: 18px; color: var(--accent); font-weight: 700; }
+    .review-grid { grid-template-columns: repeat(3, 1fr); }
+    .review .quote { font-size: 1.7rem; color: var(--accent); line-height: 1; }
+    .review h3 { margin-top: 16px; font-size: 1rem; }
+    .review small { color: var(--muted); }
+    .review-note { color: var(--muted); margin-top: 18px; font-size: .88rem; }
+    .contact-box { text-align: center; padding: 45px 25px; }
+    .contact-box p { color: var(--muted); margin: 12px auto 24px; max-width: 570px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes profileFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 5%; background: #0b1322; flex-direction: column; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .about-grid, .project-grid, .review-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: 75vh; }
+      .hero-layout { grid-template-columns: 1fr; gap: 35px; }
+      .profile-wrap { grid-row: 1; }
+      .profile-frame { width: min(230px, 65vw); }
+      h1 { letter-spacing: -1.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Harsha<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-layout">
+      <div class="hero-content">
+        <div class="eyebrow">Software Engineer · Aspiring DevOps Engineer</div>
+        <h1>Hi, I'm Harsha<br><span>I build and automate.</span></h1>
+        <p>I'm a Computer Science graduate interested in software development, cloud infrastructure, and DevOps. I enjoy learning by building practical projects with Java, SQL, AWS, and Terraform.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn secondary" href="https://github.com/harsha-manugunta" target="_blank" rel="noopener">GitHub profile ↗</a>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-frame">
+          <img src="image.png" alt="Harsha Manugunta profile photo">
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="about">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2></div>
+      <div class="about-grid">
+        <article class="panel">
+          <p>I'm a B.Tech Computer Science graduate from Presidency University, Bengaluru. I work as an Associate Software Engineer and continue to develop my skills in cloud and DevOps technologies.</p>
+        </article>
+        <article class="panel">
+          <p>My current learning focus includes Linux, Git, Bitbucket, Terraform, and AWS. I like understanding how applications work and how infrastructure can be provisioned and managed through code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container reveal" id="skills">
+      <div class="section-head"><div class="eyebrow">Tools I work with</div><h2>Technical Skills</h2><p>Technologies I've used or am actively learning.</p></div>
+      <div class="skills">
+        <div class="skill-card">Java<span>Programming</span></div>
+        <div class="skill-card">SQL<span>Database</span></div>
+        <div class="skill-card">Python<span>Scripting</span></div>
+        <div class="skill-card">Linux<span>Operating system</span></div>
+        <div class="skill-card">Git<span>Version control</span></div>
+        <div class="skill-card">Bitbucket<span>Code hosting</span></div>
+        <div class="skill-card">Terraform<span>Infrastructure as Code</span></div>
+        <div class="skill-card">AWS<span>Cloud</span></div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="projects">
+      <div class="section-head"><div class="eyebrow">What I've built</div><h2>Featured Projects</h2><p>A selection of my development and cloud infrastructure practice.</p></div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="tag">Cloud · Infrastructure as Code</div>
+          <h3>AWS Terraform Infrastructure</h3>
+          <p>Provision AWS infrastructure using Terraform configuration files, with separate provider, variable, and main resource definitions. Includes the standard init, validate, plan, and apply workflow.</p>
+          <div class="tech">Terraform · AWS · AWS CLI</div>
+          <a href="https://github.com/harsha-manugunta/aws_terraform_project" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+        <article class="project">
+          <div class="tag">Java · Database</div>
+          <h3>Task Manager</h3>
+          <p>A task management application concept focused on organizing tasks and practicing Java database connectivity and CRUD operations.</p>
+          <div class="tech">Java · JDBC · SQL</div>
+          <a href="https://github.com/harsha-manugunta" target="_blank" rel="noopener">Explore GitHub ↗</a>
+        </article>
+        <article class="project">
+          <div class="tag">Application Development</div>
+          <h3>Food Delivery Application</h3>
+          <p>A food ordering application project focused on the core flow of browsing food items and managing orders.</p>
+          <div class="tech">Java · SQL</div>
+          <a href="https://github.com/harsha-manugunta" target="_blank" rel="noopener">Explore GitHub ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container reveal" id="reviews">
+      <div class="section-head"><div class="eyebrow">Feedback</div><h2>Reviews & Recommendations</h2><p>Space for genuine feedback from teammates, mentors, or collaborators.</p></div>
+      <div class="review-grid">
+        <article class="review"><div class="quote">“</div><p>Add a real comment about your teamwork, communication, or technical contribution here.</p><h3>Reviewer name</h3><small>Colleague / Teammate</small></article>
+        <article class="review"><div class="quote">“</div><p>Add genuine feedback from a mentor or someone who has worked with you.</p><h3>Reviewer name</h3><small>Mentor / Trainer</small></article>
+        <article class="review"><div class="quote">“</div><p>Add a real recommendation about a project you completed together.</p><h3>Reviewer name</h3><small>Project collaborator</small></article>
+      </div>
+      <p class="review-note">These are editable placeholders, not published testimonials. Replace them with real reviews and get permission before sharing names.</p>
+    </section>
+
+    <section class="container reveal" id="contact">
+      <div class="panel contact-box">
+        <div class="eyebrow">Let's connect</div><h2>Have a project or opportunity?</h2>
+        <p>I'm interested in connecting with developers and learning about opportunities in software development, cloud, and DevOps.</p>
+        <a class="btn primary" href="https://github.com/harsha-manugunta" target="_blank" rel="noopener">Connect on GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Harsha Manugunta · Built with HTML, CSS & JavaScript</div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
